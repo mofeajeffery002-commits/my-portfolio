@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>SECTOR DEVS – Full Stack Web Developer</title>
+<meta name="description" content="Portfolio of SECTOR DEVS, full stack web development.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500&family=Sora:wght@600;700;800&display=swap">
+<link rel="shortcut icon" href="/image/favicon-32x32.png" type="image/x-icon">
+<style>
+:root{
+  --bg:#eef2f7; --ink:#101828; --muted:#4b5a6e; --card:#ffffff; --line:#d3dbe6; --accent:#2f5bea; --on-accent:#ffffff;
+  --code-bg:#101828; --code-ink:#d6e0f0; --k:#8fb0ff; --s:#ffd166; --n:#7fe0b0;
+  color-scheme:light;
+  box-sizing:border-box;
+  padding-top:env(safe-area-inset-top,0px); padding-bottom:env(safe-area-inset-bottom,0px);
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --bg:#0c1220; --ink:#e7edf7; --muted:#9aa9bd; --card:#141c2e; --line:#243049; --accent:#6f93ff; --on-accent:#0c1220;
+    --code-bg:#080d18; color-scheme:dark;
+  }
+}
+:root[data-theme="dark"]{
+  --bg:#0c1220; --ink:#e7edf7; --muted:#9aa9bd; --card:#141c2e; --line:#243049; --accent:#6f93ff; --on-accent:#0c1220;
+  --code-bg:#080d18; color-scheme:dark;
+}
+*{box-sizing:border-box}
+html{scroll-padding-top:env(safe-area-inset-top,0px);scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 1.0625rem/1.6 "IBM Plex Sans",system-ui,sans-serif}
+h1,h2,h3{font-family:Sora,"IBM Plex Sans",system-ui,sans-serif;margin:0;line-height:1.1}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--accent);outline-offset:3px}
+.wrap{max-width:980px;margin:0 auto;padding:0 1.25rem}
+.nav{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:.5rem 1.5rem;padding:1.25rem 0}
+.nav b{font-family:Sora,sans-serif;font-weight:800}
+.nav nav{display:flex;flex-wrap:wrap;gap:.25rem 1.25rem;font-size:.95rem}
+.nav nav a{text-decoration:none;color:var(--muted)}
+.nav nav a:hover{color:var(--ink)}
+.hero{display:grid;grid-template-columns:1.15fr 1fr;gap:2.5rem;align-items:center;padding:4rem 0}
+.hero h1{font-size:clamp(2.4rem,6.5vw,4.4rem);font-weight:800;letter-spacing:-.03em}
+.hero p{color:var(--muted);font-size:1.15rem;max-width:44ch;margin:1.25rem 0 1.75rem}
+.btns{display:flex;gap:.75rem;flex-wrap:wrap}
+.btn{display:inline-block;padding:.8rem 1.4rem;border-radius:10px;text-decoration:none;font-weight:500;background:var(--accent);color:var(--on-accent)}
+.btn.alt{background:transparent;color:var(--ink);border:1px solid var(--line)}
+.btn:hover{filter:brightness(.93)}
+pre.code{margin:0;background:var(--code-bg);color:var(--code-ink);border-radius:14px;padding:1.4rem 1.5rem;font:400 .92rem/1.7 "IBM Plex Mono",ui-monospace,monospace;overflow-x:auto}
+.code .k{color:var(--k)}.code .s{color:var(--s)}.code .n{color:var(--n)}
+section{padding:3rem 0;border-top:1px solid var(--line)}
+section h2{font-size:1.8rem;font-weight:700;margin-bottom:1.75rem}
+.projects{display:grid;gap:1.25rem}
+.proj{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:1.5rem;display:grid;grid-template-columns:1fr auto;gap:1rem 2rem;align-items:start}
+.proj h3{font-size:1.35rem;font-weight:700;margin-bottom:.5rem}
+.proj p{margin:0 0 .9rem;color:var(--muted);max-width:60ch}
+.tags{display:flex;flex-wrap:wrap;gap:.4rem;list-style:none;margin:0;padding:0}
+.tags li{font:400 .82rem "IBM Plex Mono",monospace;border:1px solid var(--line);border-radius:6px;padding:.15rem .55rem;color:var(--muted)}
+.proj .go{display:flex;gap:1rem;font-weight:500;white-space:nowrap}
+.proj .go a{color:var(--accent)}
+.stack{display:grid;gap:1.25rem;grid-template-columns:repeat(auto-fit,minmax(14rem,1fr))}
+.stack h3{font-size:1.05rem;margin-bottom:.6rem}
+.note{margin:2rem 0 0;padding-left:1rem;border-left:3px solid var(--accent);color:var(--muted);max-width:56ch}
+.about{display:grid;gap:2rem;grid-template-columns:1.3fr 1fr}
+.about p{margin:0 0 1rem;max-width:54ch}
+.contact p{color:var(--muted);max-width:46ch;margin:0 0 1.5rem}
+.contact p.reach{color:var(--ink);line-height:1.9;overflow-wrap:anywhere}
+.reach a{text-decoration:underline;text-underline-offset:3px}
+.links{display:flex;gap:1.25rem;margin-top:1.5rem;flex-wrap:wrap}
+footer{padding:2rem 0 3rem;color:var(--muted);font-size:.9rem;border-top:1px solid var(--line)}
+
+/* One page at a time */
+.page{display:none}.page.active{display:block}
+section.page{border-top:0;min-height:60vh}
+.brand{text-decoration:none}
+.nav nav a[aria-current]{color:var(--ink);font-weight:500;box-shadow:0 2px 0 var(--accent)}
+
+/* Flame background and dark theme */
+html:root:root:root{--bg:#0a0305;--ink:#fdf1ec;--muted:#e3c6bb;--card:rgba(20,6,8,.62);--line:rgba(255,200,170,.25);--accent:#ff7a3d;--on-accent:#1a0505;--code-bg:rgba(8,2,4,.78);color-scheme:dark}
+body{background:transparent}
+body::before{content:"";position:fixed;inset:0;z-index:-1;background:linear-gradient(rgba(8,2,4,.5),rgba(8,2,4,.5)),url(/image/1795958033948.jpg) center/cover no-repeat}
+.proj,pre.code{-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px)}
+.btn.alt{color:var(--ink)}
+
+@media (max-width:760px){.hero{grid-template-columns:1fr;padding:2.5rem 0}.proj{grid-template-columns:1fr}.about{grid-template-columns:1fr}}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="nav">
+    <a href="#home" class="brand"><b>SECTOR DEVS</b></a>
+    <nav><a href="#home">Home</a><a href="#projects">Projects</a><a href="#skills">Skills</a><a href="#about">About</a><a href="#contact">Contact</a></nav>
+  </header>
+  
+
+  <main class="page" data-page="home">
+    <div class="hero">
+      <div>
+        <h1>I build fast, accessible websites that work on any phone.</h1>
+        <p>Full stack web developer who builds websites and web apps from the database to the user interface. Open to freelance and full-time roles.</p>
+        <div class="btns"><a class="btn" href="#projects">See my projects</a><a class="btn alt" href="#contact">Get in touch</a></div>
+      </div>
+<pre class="code" aria-label="Summary of skills as code"><span class="k">const</span> developer = {
+  name: <span class="s">"SECTOR DEVS"</span>,
+  role: <span class="s">"Full stack web developer"</span>,
+  stack: [<span class="s">"JavaScript"</span>, <span class="s">"React"</span>,
+          <span class="s">"Node.js"</span>, <span class="s">"PostgreSQL"</span>],
+  focus: <span class="s">"speed + accessibility"</span>,
+  available: <span class="n">true</span>,
+};</pre>
+    </div>
+  </main>
+</div>
+
+<section class="page" data-page="projects"><div class="wrap">
+  <h2>Projects</h2>
+  <div class="projects">
+    <article class="proj">
+      <div>
+        <h3>Restaurant ordering app</h3>
+        <p>Customers order from their phones and the kitchen sees new orders live.</p>
+        <ul class="tags"><li>React</li><li>Node.js</li><li>PostgreSQL</li></ul>
+      </div>
+      <div class="go"><a href="#">Live site</a><a href="#">Code</a></div>
+    </article>
+    <article class="proj">
+      <div>
+        <h3>Freelancer invoice tool</h3>
+        <p>Create, save, and print invoices in the browser with no sign-up. Works offline once loaded.</p>
+        <ul class="tags"><li>JavaScript</li><li>HTML</li><li>CSS</li></ul>
+      </div>
+      <div class="go"><a href="#">Live site</a><a href="#">Code</a></div>
+    </article>
+    <article class="proj">
+      <div>
+        <h3>Small business website kit</h3>
+        <p>A reusable template for local shops: product pages and a WhatsApp order button.</p>
+        <ul class="tags"><li>Astro</li><li>Tailwind CSS</li><li>Netlify</li></ul>
+      </div>
+      <div class="go"><a href="#">Live site</a><a href="#">Code</a></div>
+    </article>
+  </div>
+</div></section>
+
+<section class="page" data-page="skills"><div class="wrap">
+  <h2>Skills</h2>
+  <div class="stack">
+    <div><h3>Front end</h3><ul class="tags"><li>HTML</li><li>CSS</li><li>JavaScript</li><li>React</li><li>Tailwind</li></ul></div>
+    <div><h3>Back end</h3><ul class="tags"><li>Node.js</li><li>Express</li><li>PostgreSQL</li><li>REST APIs</li></ul></div>
+    <div><h3>Tools</h3><ul class="tags"><li>Git</li><li>GitHub</li><li>Vercel</li><li>Figma</li></ul></div>
+  </div>
+  <p class="note">Note: I’m always learning. I pick up new tools quickly and choose the right one for each project, not just the one I know best.</p>
+</div></section>
+
+<section class="page" data-page="about"><div class="wrap">
+  <h2>About</h2>
+  <div class="about">
+    <div>
+      <p>I started building websites for friends’ businesses and never stopped. I care about pages that load quickly on slow connections and that everyone can use, including people on screen readers.</p>
+      <p>Outside of coding, I enjoy anime, football, and listening to music.</p>
+    </div>
+    <div><p><strong>Based in</strong><br>Nigeria, open to remote work</p><p><strong>Hobbies</strong><br>Anime, football, listening to music</p></div>
+  </div>
+</div></section>
+
+<section class="page" data-page="contact"><div class="wrap contact">
+  <h2>Contact</h2>
+  <p>Have a project or a role in mind? Send me a short note and I’ll get back to you.</p>
+  <p class="reach"><strong>Phone:</strong> <a href="tel:+2348130163721">08130163721</a><br><strong>Email:</strong> <a href="mailto:mofeajaffery002@gmail.com">mofeajaffery002@gmail.com</a></p>
+  <a class="btn" href="mailto:mofeajaffery002@gmail.com">Email me</a>
+  <div class="links"><a href="#">GitHub</a><a href="#">LinkedIn</a><a href="#">X</a></div>
+</div></section>
+
+<footer><div class="wrap">© 2026 SECTOR DEVS.</div></footer>
+
+<script>
+(function(){
+var pages=[].slice.call(document.querySelectorAll('.page')),links=[].slice.call(document.querySelectorAll('.nav nav a'));
+function show(){
+  var n=location.hash.slice(1);
+  if(!pages.some(function(p){return p.dataset.page===n}))n='home';
+  pages.forEach(function(p){p.classList.toggle('active',p.dataset.page===n)});
+  links.forEach(function(a){if(a.getAttribute('href')==='#'+n)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')});
+  window.scrollTo(0,0);
+}
+window.addEventListener('hashchange',show);
+document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('a[href="#"]');if(a)e.preventDefault()});
+show();
+})();
+</script>
+</body>
+</html>

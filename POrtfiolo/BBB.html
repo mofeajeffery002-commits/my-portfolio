@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SECTOR DEVS</title>
+<link rel="shortcut icon" href="/image/favicon-32x32.png" type="image/x-icon">
+<style>
+:root{
+  --bg:#0b0707;
+  --surface:rgba(20,10,10,.62);
+  --text:#fbf3ee;
+  --muted:#d9bfb4;
+  --accent:#ff6a3d;
+  --border:rgba(255,140,100,.28);
+  color-scheme:dark;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  margin:0;
+  background:
+    linear-gradient(rgba(8,4,4,.45),rgba(8,4,4,.7)),
+    url(/image/1795958033948.jpg) center/cover fixed,
+    var(--bg);
+  color:var(--text);
+  font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+  line-height:1.6;
+}
+.wrap{max-width:860px;margin:0 auto;padding:0 20px}
+
+nav{display:flex;justify-content:space-between;align-items:center;padding:20px 0}
+.logo{height:84px;width:auto;display:block}
+nav a{color:var(--muted);text-decoration:none;margin-left:18px;font-size:.95rem}
+nav a:hover{color:var(--accent)}
+
+.hero{padding:70px 0 50px}
+.hero small{color:var(--accent);font-weight:600;letter-spacing:.06em;text-transform:uppercase}
+.hero h1{font-size:clamp(2rem,6vw,3.4rem);line-height:1.1;margin:12px 0 16px}
+.hero p{color:var(--muted);max-width:560px;font-size:1.1rem}
+
+.btn{
+  display:inline-block;margin-top:18px;margin-right:10px;
+  padding:11px 22px;border-radius:8px;text-decoration:none;font-weight:600;
+  background:var(--accent);color:#1a0905;
+}
+.btn.alt{background:transparent;color:var(--text);border:1px solid var(--border)}
+
+section{padding:40px 0;border-top:1px solid var(--border)}
+h2{font-size:1.4rem;margin:0 0 20px}
+
+.skills{display:flex;flex-wrap:wrap;gap:10px;padding:0;list-style:none;margin:0}
+.skills li{
+  padding:6px 14px;border:1px solid var(--border);border-radius:999px;
+  background:var(--surface);backdrop-filter:blur(8px);font-size:.92rem;
+}
+
+.grid{display:grid;gap:16px;grid-template-columns:repeat(auto-fit,minmax(240px,1fr))}
+.card{
+  backdrop-filter:blur(8px);background:var(--surface);
+  border:1px solid var(--border);border-radius:12px;padding:20px;
+}
+.card h3{margin:0 0 6px;font-size:1.05rem}
+.card p{margin:0 0 12px;color:var(--muted);font-size:.95rem}
+.card a{color:var(--accent);font-weight:600;text-decoration:none;font-size:.92rem}
+
+footer{padding:30px 0 40px;color:var(--muted);font-size:.9rem;border-top:1px solid var(--border)}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <nav>
+    <a href="#" style="margin:0" aria-label="Sector Devs – Web Development">
+      <img class="logo" src="/image/logo-white.png" alt="Sector Devs – Web Development">
+    </a>
+    <div>
+      <a href="#about">About</a>
+      <a href="#projects">Projects</a>
+      <a href="#contact">Contact</a>
+    </div>
+  </nav>
+
+  <header class="hero">
+    <small>Full Stack Web Developer</small>
+    <h1>I build fast, clean and useful web apps.</h1>
+    <p>Hi, I’m Ajayi. I design and develop websites and web applications from the database to the browser, with a focus on simple, reliable products.</p>
+    <a class="btn" href="#projects">View my work</a>
+    <a class="btn alt" href="#contact">Get in touch</a>
+  </header>
+
+  <section id="about">
+    <h2>About me</h2>
+    <p style="color:var(--muted);max-width:620px">I’m a full stack developer based in Port Harcourt, Nigeria. I enjoy turning ideas into polished, responsive products and writing code that’s easy to maintain.</p>
+    <ul class="skills">
+      <li>HTML &amp; CSS</li>
+      <li>JavaScript</li>
+      <li>React</li>
+      <li>Node.js</li>
+      <li>REST APIs</li>
+      <li>SQL / MongoDB</li>
+      <li>Git</li>
+    </ul>
+  </section>
+
+  <section id="projects">
+    <h2>Projects</h2>
+    <div class=
+      <div class="card">
+        <h3>Project Two</h3>
+        <p>Short description of what it does and the tech you used.</p>
+        <a href="#">View project →</a>
+      </div>
+      <div class="card">
+        <h3>Project Three</h3>
+        <p>Short description of what it does and the tech you used.</p>
+        <a href="#">View project →</a>
+      </div>
+    </div>
+  </section>
+
+  <section id="contact">
+    <h2>Contact</h2>
+    <p style="color:var(--muted)">Have a project in mind? Let’s talk.</p>
+    <a class="btn" href="mailto:mofeajeffery002@gmail.com">mofeajeffery002@gmail.com</a>
+    <a class="btn alt" href="#">GitHub</a>
+  </section>
+
+  <footer>© 2026 Ajayi Eyimofe</footer>
+
+</div>
+<!-- Code injected by live-server -->
+<script>
+	// <![CDATA[  <-- For SVG support
+	if ('WebSocket' in window) {
+		(function () {
+			function refreshCSS() {
+				var sheets = [].slice.call(document.getElementsByTagName("link"));
+				var head = document.getElementsByTagName("head")[0];
+				for (var i = 0; i < sheets.length; ++i) {
+					var elem = sheets[i];
+					var parent = elem.parentElement || head;
+					parent.removeChild(elem);
+					var rel = elem.rel;
+					if (elem.href && typeof rel != "string" || rel.length == 0 || rel.toLowerCase() == "stylesheet") {
+						var url = elem.href.replace(/(&|\?)_cacheOverride=\d+/, '');
+						elem.href = url + (url.indexOf('?') >= 0 ? '&' : '?') + '_cacheOverride=' + (new Date().valueOf());
+					}
+					parent.appendChild(elem);
+				}
+			}
+			var protocol = window.location.protocol === 'http:' ? 'ws://' : 'wss://';
+			var address = protocol + window.location.host + window.location.pathname + '/ws';
+			var socket = new WebSocket(address);
+			socket.onmessage = function (msg) {
+				if (msg.data == 'reload') window.location.reload();
+				else if (msg.data == 'refreshcss') refreshCSS();
+			};
+			if (sessionStorage && !sessionStorage.getItem('IsThisFirstTime_Log_From_LiveServer')) {
+				console.log('Live reload enabled.');
+				sessionStorage.setItem('IsThisFirstTime_Log_From_LiveServer', true);
+			}
+		})();
+	}
+	else {
+		console.error('Upgrade your browser. This Browser is NOT supported WebSocket for Live-Reloading.');
+	}
+	// ]]>
+</script>
+</body>
+</html>
